@@ -91,6 +91,7 @@ def getCompanyStockInfo(tickerSymbol):
     # Get data from yfinance API
     company = yf.Ticker(tickerSymbol)
     print("RENDER HISTORY TEST:", company.history(period="5d").tail())
+    print("RENDER FAST_INFO TEST:", company.fast_info)
 
     # Get basic info on company
     basicInfo = extractBasicInfo(company.info)
