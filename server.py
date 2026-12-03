@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, abort
+from flask import Flask, request, jsonify, abort, url_for
 from flask_cors import CORS
 from stockAnalyze import getCompanyStockInfo
 from analyze import analyzeText
@@ -18,7 +18,11 @@ def healthCheck():
 
 @app.route("/analyze-stock/<ticker>", methods=["GET"])
 def analyzeStock(ticker):
-    return stockDataTest
+    mockResponse = stockDataTest.copy()
+    mockResponse["wordCloudUrl"] = url_for(
+        "static", filename="wordcloud.png", _external=True
+    )
+    return mockResponse
 
     # if len(ticker) > 5 or not ticker.isidentifier():
     #     abort(400, "Invalid ticker symbol")
