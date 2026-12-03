@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from bs4 import BeautifulSoup
 import pandas as pd
-
+from flask import Flask, jsonify, url_for
 
 def extractBasicInfo(data):
     keysToExtract = ['longName', 'website', 'sector', 'fullTimeEmployees', 'marketCap', 'totalRevenue', 'trailingEps']
@@ -98,7 +98,12 @@ def getCompanyStockInfo(tickerSymbol):
         "priceHistory": priceHistory,
         "futureEarningsDates": futureEarningsDates,
         "newsArticles": newsArticles,
-        "newsTextAnalysis": newsTextAnalysis
+        "newsTextAnalysis": newsTextAnalysis,
+        "wordCloudUrl": url_for(
+            'static',
+            filename='wordcloud.png',
+            _external=True
+        )
     }
 
     return finalStockAnalysis
