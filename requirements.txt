@@ -47,3 +47,4 @@ Werkzeug==3.1.9
 wordcloud==1.9.6
 yfinance==1.7.0
 gunicorn
+Flask-Cors==6.0.5
