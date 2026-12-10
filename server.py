@@ -1,7 +1,5 @@
 from flask import Flask, request, jsonify, abort, url_for
 from flask_cors import CORS
-from stockAnalyze import getCompanyStockInfo
-from analyze import analyzeText
 import json
 
 f = open("test/result.json")
@@ -37,9 +35,12 @@ def analyzeStock(ticker):
 
 @app.route("/analyze-text", methods=["POST"])
 def analyzeTextHandler():
+    from analyze import analyzeText
+
     data = request.get_json()
     if "text" not in data or not data["text"]:
         abort(400, "No text provided to analyse")
+
     analysis = analyzeText(data["text"])
     return analysis
 
